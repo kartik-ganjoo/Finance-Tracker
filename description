@@ -1,0 +1,53 @@
+Personal Finance Tracker
+
+1. Install the modules
+    - matplotlib
+    - pandas
+
+2. Create different files
+    - main.py
+        - handle the main flow of the program
+
+    - data_entry.py
+        - collect data from user
+        - have all the input statements
+        - validate different data
+
+    - CSV file
+        - act as the database
+
+3. We start with the CSV file
+    - initialize the file
+        - this will be a classmethod
+        - read the file if already exists
+        - create a new file if the file does not exist
+    - creating it if doesn't already exist
+        - create a dataframe using pandas
+            - df = pd.DataFrame(columns=['date', 'amount', 'category'])
+            - the value for columns is going to be the headings inside the CSV file
+            - below the headings we'll have the actual entries
+            - DataFrame is an object withing pandas
+              that allows us to easily access rows/columns from a csv file
+            - after creating the DataFrame, we export it to the CSV file
+            - df.to_csv(cls.CSV_FILE, index=False)
+
+    - how to add new entries
+        - create a classmethod - add_entry
+        - create a new dictionary that contains data we want to add to csv file
+        - open csv file in append mode
+        - use csv DictWriter to write the data
+        - pass csvfile and the fieldnames to the writer
+        - writer.writerow(new_entry) will write the new entry
+
+
+    - how to read data from it
+
+=====
+ CSV
+=====
+
+1. Import pandas module
+    - easy to work with CSV
+2. Import csv module
+3. Import datetime module
+4. Set up a csv class
